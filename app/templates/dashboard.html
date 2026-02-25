@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Generate Blog</h1>
+
+<form method="POST" action="{{ url_for('main.generate') }}" class="mb-4">
+  <div class="input-group">
+    <input type="text" name="prompt" class="form-control" placeholder="Enter blog topic" required>
+    <button type="submit" class="btn btn-primary">Generate</button>
+  </div>
+</form>
+
+{% if blog %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title">{{ blog.title }}</h5>
+    <p class="card-text">{{ blog.content }}</p>
+
+    <form method="POST" action="{{ url_for('main.save') }}">
+      <input type="hidden" name="title" value="{{ blog.title }}">
+      <input type="hidden" name="content" value="{{ blog.content }}">
+      <button type="submit" class="btn btn-success">Save Blog</button>
+    </form>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.swp
+
+# Environment
+.env
+
+# Flask
+instance/
+*.sqlite3
+
+# VSCode
+.vscode/
+
+# Mac/Linux
+.DS_Stores

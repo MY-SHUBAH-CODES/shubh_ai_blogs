@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My Blogs</h1>
+
+{% if blogs %}
+  {% for blog in blogs %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">{{ blog.title }}</h5>
+        <p class="card-text">{{ blog.content }}</p>
+        <small class="text-muted">Created on {{ blog.created_at.strftime('%b %d, %Y %H:%M') }}</small>
+      </div>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>You haven't created any blogs yet.</p>
+{% endif %}
+{% endblock %}

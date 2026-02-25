@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  flask-grok:
+    build: .
+    container_name: flask-grok-app
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    restart: always
